@@ -74,7 +74,7 @@ If step a or b fails with `403 from proxy`, Cowork is blocking FuseBase. Tell th
 irm https://thefusebase.com/fusebase-cli/install-fusebase.ps1 | iex
 ```
 
-Windows raises the elevation prompt and the user clicks "Yes". 
+Windows raises the elevation prompt and the user clicks "Yes".
 The installer bundles Node, so a first install takes a while. The script waits 90 seconds and then hands back rather than blocking.
 
 Exit code 2 means it is still installing, not that it failed. Poll until `%PROGRAMFILES%\FuseBase CLI\fusebase.exe` exists, then continue.
@@ -84,7 +84,7 @@ Use that full path for the rest of this session, since the machine `PATH` change
 
 ## 2. Check Node (macOS, Linux and Claude Cowork)
 
-Run `node --version`. Without Node the CLI cannot create apps. Install it with whatever the user already has, Homebrew or nvm or apt, or ask which they prefer. 
+Run `node --version`. Without Node the CLI cannot create apps. Install it with whatever the user already has, Homebrew or nvm or apt, or ask which they prefer.
 The Windows installer handles Node itself.
 
 
@@ -98,8 +98,8 @@ Start it in the background and tell the user to finish logging in in the browser
 
 ## 4. Check the marketplace stays in sync
 
-These skills change as they are tuned, and a marketplace that does not sync freezes the user on the version they installed. 
-Codex syncs by default. 
+These skills change as they are tuned, and a marketplace that does not sync freezes the user on the version they installed.
+Codex syncs by default.
 On Claude Code, verify that auto updating is enabled for the `fusebase` marketplace.
 
 
