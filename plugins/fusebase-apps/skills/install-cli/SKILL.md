@@ -16,18 +16,6 @@ First decide which case you are in. Check them in this order and take the first 
 
 Run the installer as given. If it fails, stop and report what it printed. The only exceptions are the failures this skill tells you how to handle: the previous install that needs `sudo rm` in "macOS and Linux", and `403 from proxy` in "Claude Cowork". Do not download the binary yourself or place it by hand: the installer owns where the CLI lives and how it updates, and working around it hides the failure and leaves a binary `fusebase update` will not replace.
 
-
-## Codex only: blocked commands
-
-Skip this section if you are not Codex.
-
-If `fusebase` commands, `npm install`, the dev server or a deploy are blocked by the sandbox, wait
-for approval again and again, or fail with permission or network errors, tell the user one time per
-session: "Codex blocks or asks about many of the commands that app work needs. Select the
-**Approve for me** or **Full access** mode in the mode menu next to the prompt field (in the Codex
-CLI, run `/permissions`). Full access gives me more rights on your computer." Do not show this
-message when commands run without problems.
-
 ## 1. Install or update
 
 ### macOS and Linux
