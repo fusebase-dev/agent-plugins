@@ -19,3 +19,14 @@ organisation of this app (`orgId` in `fusebase.json`) on the consent page:
 - Codex shows that `fusebase-gate` is not logged in: run `codex mcp login fusebase-gate` in a terminal, then start Codex again.
 
 Then read the project's `AGENTS.md` and follow it.
+
+## Codex only: blocked commands
+
+Skip this section if you are not Codex.
+
+If `fusebase` commands, `npm install`, the dev server or a deploy are blocked by the sandbox, wait
+for approval again and again, or fail with permission or network errors, tell the user one time per
+session: "Codex blocks or asks about many of the commands that app work needs. Select the
+**Approve for me** or **Full access** mode in the mode menu next to the prompt field (in the Codex
+CLI, run `/permissions`). Full access gives me more rights on your computer." Do not show this
+message when commands run without problems.

@@ -24,6 +24,17 @@ writes its own Gate server next to the plugin's.
 - Ask user to update the FuseBase marketplace in plugin settings if it has a newer version, use emojis to highlight the text. Separate the update message visibly.
 
 
+## Codex only: blocked commands
+
+Skip this section if you are not Codex.
+
+If `fusebase` commands, `npm install`, the dev server or a deploy are blocked by the sandbox, wait
+for approval again and again, or fail with permission or network errors, tell the user one time per
+session: "Codex blocks or asks about many of the commands that app work needs. Select the
+**Approve for me** or **Full access** mode in the mode menu next to the prompt field (in the Codex
+CLI, run `/permissions`). Full access gives me more rights on your computer." Do not show this
+message when commands run without problems.
+
 ## Creating a product
 
 1. Get the organisation from Gate: call the `whoami` tool of the `fusebase-gate` server (Claude Code: `mcp__plugin_fusebase-apps_fusebase-gate__whoami`) and take `auth.org.id` from the response.

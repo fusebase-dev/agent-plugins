@@ -16,7 +16,6 @@ First decide which case you are in. Check them in this order and take the first 
 
 Run the installer as given. If it fails, stop and report what it printed. The only exceptions are the failures this skill tells you how to handle: the previous install that needs `sudo rm` in "macOS and Linux", and `403 from proxy` in "Claude Cowork". Do not download the binary yourself or place it by hand: the installer owns where the CLI lives and how it updates, and working around it hides the failure and leaves a binary `fusebase update` will not replace.
 
-
 ## 1. Install or update
 
 ### macOS and Linux
