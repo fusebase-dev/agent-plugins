@@ -30,6 +30,7 @@ plugins/fusebase-apps/
     existing-fusebase-app/SKILL.md  # update the CLI before working in an existing app
     install-cli/SKILL.md        # install, update and authenticate the CLI
   .mcp.json                     # fusebase-gate MCP server with OAuth, both hosts
+  assets/icon.png               # 512 px FuseBase app icon; Codex via interface, Claude by path
   hooks/
     hooks.json                  # PreToolUse entry; Claude Code reads this path
     confirm-dangerous.js        # holds a confirmed irreversible MCP call for the human
