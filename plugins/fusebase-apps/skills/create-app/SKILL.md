@@ -13,6 +13,16 @@ project has its own `AGENTS.md` and skills that cover everything after this poin
 - The user clearly wants a FuseBase app (they say "FuseBase app", name FuseBase or this plugin, or the session already works with FuseBase): do not ask for confirmation. Go to the next step.
 - The request does not say where the app runs (for example "build me a todo app"): ask one time if they want a FuseBase-hosted app, then continue or stop.
 
+## ChatGPT only: Codex mode
+
+Skip this section if you do not run in the ChatGPT app.
+
+App creation needs the `fusebase` CLI, a folder on the user's computer and a dev server. In the
+ChatGPT app only Codex mode can do this. If you are not in Codex mode (for example in Work or Chat
+mode), do not start app creation and do not call any tool. Answer with only this message and stop:
+"To create a FuseBase app, switch to **Codex** mode: open the mode menu at the top left of the
+ChatGPT app, select **Codex**, open a project folder, then ask me again."
+
 **Note**: This flow ends at the newly created project, not at a working app. The app is created in the organisation the user signed in to on the FuseBase Gate MCP server, which comes with this plugin.
 
 
