@@ -29,10 +29,13 @@ read its result before you run `fusebase` or call another tool:
   tools, answer with only this message and stop: "To create a FuseBase app, switch to **Codex** mode:
   open the mode menu at the top left of the ChatGPT app, select **Codex**, open a project folder, then
   ask me again."
-- `codex_vscode`, or no value in the Codex CLI or an IDE extension: continue.
-- All other cases: the mode is unknown. Call the `read_thread` tool with `CODEX_THREAD_ID` if you have
-  it: `thread.kind` = `codex` is Codex mode. If you are still not sure, ask the user which mode is on
-  and wait for the answer.
+- `codex_vscode`: IDE extension. Continue.
+- No value: if your instructions say that you run in the ChatGPT app, the mode is unknown. If not, you
+  are in the Codex CLI or an IDE extension: continue.
+- Any other value: the mode is unknown.
+
+Mode unknown: call the `read_thread` tool with `CODEX_THREAD_ID` if you have it: `thread.kind` =
+`codex` is Codex mode. If you are still not sure, ask the user which mode is on and wait for the answer.
 
 ## Before you start
 
