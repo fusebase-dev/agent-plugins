@@ -9,7 +9,7 @@
       "name": "fusebase-apps",
       "displayName": "FuseBase",
       "source": "./plugins/fusebase-apps",
-      "description": "Create FuseBase apps by asking your agent. Installs and authenticates the fusebase CLI when it is first needed.",
+      "description": "Read and manage FuseBase, build apps",
       "category": "Developer Tools"
     }
   ]

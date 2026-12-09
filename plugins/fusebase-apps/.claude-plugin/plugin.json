@@ -1,7 +1,7 @@
 {
   "name": "fusebase-apps",
-  "version": "0.3.3",
-  "description": "Create FuseBase apps by asking your agent. Installs and authenticates the fusebase CLI when it is first needed.",
+  "version": "0.3.4",
+  "description": "Read and manage FuseBase, build apps",
   "author": {
     "name": "FuseBase",
     "url": "https://thefusebase.com"
