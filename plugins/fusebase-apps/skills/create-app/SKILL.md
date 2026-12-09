@@ -25,12 +25,14 @@ read its result before you run `fusebase` or call another tool:
 `printenv CODEX_INTERNAL_ORIGINATOR_OVERRIDE` (PowerShell: `$env:CODEX_INTERNAL_ORIGINATOR_OVERRIDE`).
 
 - `Codex Desktop`: Codex mode. Continue.
-- `codex_work_desktop`, or you cannot run commands: not Codex mode. Call no more tools, answer with
-  only this message and stop: "To create a FuseBase app, switch to **Codex** mode: open the mode menu
-  at the top left of the ChatGPT app, select **Codex**, open a project folder, then ask me again."
-- Other value or no value: in the Codex CLI or an IDE extension, continue. In the ChatGPT app, call
-  the `read_thread` tool with `CODEX_THREAD_ID` if you have it: `thread.kind` = `codex` is Codex
-  mode. If you are still not sure, ask the user which mode is on before you continue.
+- A value that starts with `codex_work`, or you cannot run commands: not Codex mode. Call no more
+  tools, answer with only this message and stop: "To create a FuseBase app, switch to **Codex** mode:
+  open the mode menu at the top left of the ChatGPT app, select **Codex**, open a project folder, then
+  ask me again."
+- `codex_vscode`, or no value in the Codex CLI or an IDE extension: continue.
+- All other cases: the mode is unknown. Call the `read_thread` tool with `CODEX_THREAD_ID` if you have
+  it: `thread.kind` = `codex` is Codex mode. If you are still not sure, ask the user which mode is on
+  and wait for the answer.
 
 ## Before you start
 
