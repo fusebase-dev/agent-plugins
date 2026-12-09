@@ -1,7 +1,7 @@
 {
   "name": "fusebase-apps",
-  "version": "0.3.5",
-  "description": "Read and manage FuseBase, build apps",
+  "version": "0.3.6",
+  "description": "Read and manage FuseBase, build apps and sites",
   "author": {
     "name": "FuseBase",
     "url": "https://thefusebase.com"
