@@ -1,7 +1,7 @@
 {
   "name": "fusebase-apps",
-  "version": "0.3.3",
-  "description": "Create FuseBase apps by asking your agent. Installs and authenticates the fusebase CLI when it is first needed.",
+  "version": "0.3.4",
+  "description": "Read and manage FuseBase, build apps",
   "author": {
     "name": "FuseBase",
     "url": "https://thefusebase.com"
@@ -14,7 +14,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "FuseBase",
-    "shortDescription": "Build FuseBase apps",
+    "shortDescription": "Read and manage FuseBase, build apps",
     "longDescription": "Ask your agent for an app and it creates one on FuseBase. The plugin carries the FuseBase Gate MCP server, which you sign in to once, and three skills: one that creates a product with the fusebase CLI and hands off to the generated project, one that updates the CLI and the project assets before work in an existing app, and one that installs, updates and authenticates the CLI the first time it is needed.",
     "developerName": "FuseBase",
     "category": "Developer Tools",
