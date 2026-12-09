@@ -9,7 +9,7 @@
       "name": "fusebase-apps",
       "displayName": "FuseBase",
       "source": "./plugins/fusebase-apps",
-      "description": "Read and manage FuseBase, build apps",
+      "description": "Read and manage FuseBase, build apps and sites",
       "category": "Developer Tools"
     }
   ]
