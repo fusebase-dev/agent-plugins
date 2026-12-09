@@ -1,7 +1,10 @@
 # FuseBase agent plugins
 
-The `fusebase-apps` plugin lets you create FuseBase apps by asking your coding agent, without
+The **FuseBase** plugin (id `fusebase-apps`) lets you create FuseBase apps by asking your coding agent, without
 opening a terminal. It works with Claude Code and Codex.
+
+In the ChatGPT app, apps are created only in **Codex** mode. In Work or Chat mode the agent asks you
+to switch to Codex mode (mode menu at the top left) and does nothing else.
 
 ## Install
 
@@ -49,14 +52,14 @@ it works when the other two methods do not.
 1. Click **+** next to the prompt box and pick **Add plugins...**.
 2. In the **Plugins** directory, click **+** (*Add marketplace*) at the top right.
 3. Choose **Add from a repository**, enter `fusebase-dev/agent-plugins`, and press **Sync**.
-4. Open the **Code** tab, select the `fusebase` marketplace, and install **Fusebase apps**.
+4. Open the **Code** tab, select the `fusebase` marketplace, and install **FuseBase**.
 
 **Codex**
 
 1. Open **Settings -> Plugins**.
 2. Click **Add -> Add a marketplace**.
 3. Enter `fusebase-dev/agent-plugins` as the source and press **Add marketplace**.
-4. Find **FuseBase Apps** under the **Personal** tab and press **Install**.
+4. Find **FuseBase** under the **Personal** tab and press **Install**.
 
 Claude Code needs `/reload-plugins` or a restart before a plugin installed mid-session becomes
 active.
