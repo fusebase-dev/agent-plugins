@@ -5,7 +5,17 @@ description: Use at the start of a session when working in an already initialise
 
 # Working in an existing FuseBase app
 
-Once per session, before anything else, run `fusebase update`. It updates the CLI and rewrites the
+Claude only (skip this in Codex and ChatGPT): once per session, before anything else, check where
+you run. Run this command alone: `echo "$CLAUDE_CODE_ENTRYPOINT|$CLAUDE_CODE_REMOTE|$HOME"`
+(PowerShell: `echo "$env:CLAUDE_CODE_ENTRYPOINT|$env:CLAUDE_CODE_REMOTE"`). If the second value is
+`true`, the first value is `local-agent` or `local_agent` or starts with `remote`, or the home
+folder starts with `/sessions/`, you run in Cowork or on a cloud computer. Call no more tools,
+answer with only this message and stop: "To build a FuseBase app, use Code mode on your computer:
+in the Claude desktop app, select **Code**, select the **Local** environment and your project
+folder, then ask me again. Without the desktop app, run Claude Code in a terminal on your
+computer." All other values: continue.
+
+Then, once per session, run `fusebase update`. It updates the CLI and rewrites the
 project's `AGENTS.md`, skills and MCP config, so working before it runs means following stale
 instructions.
 

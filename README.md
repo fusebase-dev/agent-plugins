@@ -6,6 +6,10 @@ opening a terminal. It works with Claude Code and Codex.
 In the ChatGPT app, apps are created only in **Codex** mode. In Work or Chat mode the agent asks you
 to switch to Codex mode (mode menu at the top left) and does nothing else.
 
+In the Claude app, apps are built only in **Code** mode with the Local or SSH environment, as in the
+Claude Code CLI and the IDE extensions. In Cowork and in cloud sessions the agent asks you to switch to
+Code mode on your computer and does nothing else. Chat mode does not load plugins.
+
 ## Install
 
 Three ways to install. The first two need your agent's CLI on your `PATH`. The third does not, so

@@ -15,9 +15,28 @@ project has its own `AGENTS.md` and skills that cover everything after this poin
 
 **Note**: This flow ends at the newly created project, not at a working app. The app is created in the organisation the user signed in to on the FuseBase Gate MCP server, which comes with this plugin.
 
+## Claude only: check where you run
+
+Skip this section in Codex and ChatGPT.
+
+In the Claude app, only Code mode on the user's computer can build FuseBase apps. Cowork and cloud
+sessions cannot keep the CLI and its login. Run this command alone, and read its result before you
+run `fusebase` or call another tool:
+`echo "$CLAUDE_CODE_ENTRYPOINT|$CLAUDE_CODE_REMOTE|$HOME"` (PowerShell:
+`echo "$env:CLAUDE_CODE_ENTRYPOINT|$env:CLAUDE_CODE_REMOTE"`).
+
+- The second value is `true`, the first value is `local-agent` or `local_agent` or starts with
+  `remote`, or the home folder starts with `/sessions/`: you run in Cowork or on a cloud computer.
+  Call no more tools, answer with only this message and stop: "To build a FuseBase app, use Code
+  mode on your computer: in the Claude desktop app, select **Code**, select the **Local**
+  environment and your project folder, then ask me again. Without the desktop app, run Claude Code
+  in a terminal on your computer."
+- All other values (for example `claude-desktop`, `ssh-remote`, `cli`, an IDE value or no value):
+  continue.
+
 ## Codex and ChatGPT only: check the mode
 
-Skip this section only in Claude Code and Claude Cowork.
+Skip this section in Claude.
 
 In the ChatGPT app, only Codex mode can create FuseBase apps. All its modes can look like Codex: a
 terminal, a local folder or the Codex runtime does not prove Codex mode. Run this command alone, and
