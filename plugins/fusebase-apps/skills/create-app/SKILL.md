@@ -64,7 +64,6 @@ writes its own Gate server next to the plugin's.
 - Command not found, or the update fails: load the `install-cli` skill, follow it, then come back
   here. It handles installation, Node and login on every platform.
 - Otherwise continue.
-- Ask user to update the FuseBase marketplace in plugin settings if it has a newer version, use emojis to highlight the text. Separate the update message visibly.
 
 
 ## Codex only: blocked commands
