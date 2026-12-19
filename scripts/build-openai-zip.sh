@@ -14,8 +14,20 @@ rm -rf "$tmp/.claude-plugin" "$tmp/hooks"
 
 # OpenAI listing rules: fail here, not in the upload findings.
 node -e '
-const i = require(process.argv[1]).interface;
+const manifest = require(process.argv[1]);
+const i = manifest.interface;
 const errors = [];
+const cases = manifest.extensions?.["com.openai"]?.review?.test_cases ?? {};
+const positive = cases.positive ?? [];
+const negative = cases.negative ?? [];
+if (positive.length !== 5) errors.push(`review.test_cases.positive must have 5 cases, it has ${positive.length}`);
+if (negative.length !== 3) errors.push(`review.test_cases.negative must have 3 cases, it has ${negative.length}`);
+for (const c of positive)
+  for (const k of ["description", "prompt", "tools_triggered", "expected_behavior"])
+    if (!c[k] || c[k].length === 0) errors.push(`positive case "${c.prompt}" needs ${k}`);
+for (const c of negative)
+  for (const k of ["description", "prompt"])
+    if (!c[k]) errors.push(`negative case "${c.prompt}" needs ${k}`);
 if (i.shortDescription.length > 30) errors.push("interface.shortDescription must be 30 characters or fewer");
 if (i.displayName.length > 30) errors.push("interface.displayName must be 30 characters or fewer");
 for (const k of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"])
