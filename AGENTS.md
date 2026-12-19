@@ -100,6 +100,26 @@ Gate URL; a change of the URL brings the CLI server back in every app folder.
 
 Run `node plugins/fusebase-apps/hooks/confirm-dangerous.test.js` after touching either file.
 
+## The OpenAI upload ZIP
+
+Build the ZIP for the OpenAI plugin upload with `./scripts/build-openai-zip.sh`. It writes
+`dist/fusebase-apps-openai-<version>.zip` (gitignored) from the committed `HEAD`. Do not zip the plugin
+folder by hand.
+
+OpenAI app setup does not accept the host keys in `.mcp.json` (`default_tools_approval_mode`,
+`headers`, `http_headers`). It requires the sign-in in `extensions["com.openai"].auth`. So the script
+gives the ZIP its own `.mcp.json`:
+
+- Only `type` and `url` stay on each server.
+- `extensions["com.openai"].auth` is OAuth with dynamic client registration. The `authorizationUrl`,
+  `tokenUrl` and `registrationUrl` are `/authorize`, `/token` and `/register` on the Gate host (from
+  `/.well-known/oauth-authorization-server`).
+- `.claude-plugin/` and `hooks/` stay out, because Codex does not use them.
+
+The ZIP has no `X-Fusebase-Tools-Mode` header, so Gate uses its server tool mode there. Keep the
+repository `.mcp.json` as it is: Claude Code and Codex need its keys. Bump the plugin `version`
+before you build a ZIP for a new upload.
+
 ## Naming
 
 | Thing | Name | Where users see it |
