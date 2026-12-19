@@ -1,6 +1,6 @@
 {
   "name": "fusebase-apps",
-  "version": "0.3.10",
+  "version": "0.3.12",
   "description": "Read and manage FuseBase, build apps and sites",
   "author": {
     "name": "FuseBase",
@@ -53,26 +53,26 @@
             {
               "description": "List the workspaces and show the default one",
               "prompt": "List the workspaces in my FuseBase organisation and tell me which one is the default.",
-              "tools_triggered": "tool_call",
-              "expected_behavior": "Runs the listWorkspaces operation through tool_call and shows each workspace the user can see, marks the default workspace and gives the user's role in it."
+              "tools_triggered": "listWorkspaces",
+              "expected_behavior": "Calls listWorkspaces and shows each workspace the user can see, marks the default workspace and gives the user role in it."
             },
             {
               "description": "Find a note and summarize it",
               "prompt": "Find the note called Onboarding checklist in my default FuseBase workspace and summarise it in three bullet points.",
-              "tools_triggered": "tool_call",
-              "expected_behavior": "Runs searchWorkspaceNotes to find the note and getWorkspaceNote to read it, through tool_call, then gives a three-bullet summary of the note content."
+              "tools_triggered": "searchWorkspaceNotes, getWorkspaceNote",
+              "expected_behavior": "Calls searchWorkspaceNotes to find the note and getWorkspaceNote to read it, then gives a three-bullet summary of the note content."
             },
             {
               "description": "Create a note with agenda items",
               "prompt": "Create a note called Weekly sync in my default FuseBase workspace with three agenda items: progress, blockers, next steps.",
-              "tools_triggered": "tool_call",
-              "expected_behavior": "Runs createWorkspaceNote through tool_call to create the note Weekly sync in the default workspace with the items Progress, Blockers and Next steps, then confirms the note was created."
+              "tools_triggered": "createWorkspaceNote",
+              "expected_behavior": "Calls createWorkspaceNote to create the note Weekly sync in the default workspace with the items Progress, Blockers and Next steps, then confirms the note was created."
             },
             {
               "description": "Search with no matching notes",
               "prompt": "Search my default FuseBase workspace for notes about zebra migration budgets.",
-              "tools_triggered": "tool_call",
-              "expected_behavior": "Runs searchWorkspaceNotes through tool_call and tells the user that no matching notes were found in the default workspace, without inventing results."
+              "tools_triggered": "searchWorkspaceNotes",
+              "expected_behavior": "Calls searchWorkspaceNotes and tells the user that no matching notes were found in the default workspace, without inventing results."
             }
           ],
           "negative": [

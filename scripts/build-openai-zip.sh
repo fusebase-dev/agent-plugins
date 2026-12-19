@@ -41,6 +41,9 @@ const file = process.argv[2];
 const mcp = JSON.parse(fs.readFileSync(file, "utf8"));
 for (const server of Object.values(mcp.mcpServers)) {
   const origin = new URL(server.url).origin;
+  // The URL is <MCP path>/schemas (full tool list). The token resource is the plain
+  // MCP URL, the only resource Gate accepts.
+  const resource = server.url.replace(/\/+$/, "").replace(/\/schemas$/, "");
   for (const key of Object.keys(server)) if (key !== "type" && key !== "url") delete server[key];
   server.extensions = {
     "com.openai": {
@@ -49,6 +52,7 @@ for (const server of Object.values(mcp.mcpServers)) {
         authorizationUrl: `${origin}/authorize`,
         tokenUrl: `${origin}/token`,
         registrationUrl: `${origin}/register`,
+        resource,
         client: { mode: "dcr" },
       },
     },
