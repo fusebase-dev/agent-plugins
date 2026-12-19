@@ -88,6 +88,12 @@ Code reads the file at the plugin root; the Codex manifest points to it with `mc
 call under `approval_policy = "never"`. The CLI sets the same mode on its own servers. Claude Code
 ignores the field.
 
+The header `X-Fusebase-Tools-Mode: schemas` makes Gate list every allowed tool with its input
+schema, not only the tool search meta tools. Claude Code reads `headers`, Codex reads `http_headers`;
+each host ignores the other key (checked on Claude Code and Codex 0.162.1). Keep the mode in a
+header, not in `?tools=schemas`: Codex OAuth login compares the protected resource to the full URL,
+and the CLI compares the plugin URL with `GATE_MCP_URL`.
+
 `fusebase init` and `fusebase update` do not write their token Gate server for Claude Code and Codex
 when this plugin is enabled and its Gate URL equals the URL of the app. So keep the URL the prod
 Gate URL; a change of the URL brings the CLI server back in every app folder.

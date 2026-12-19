@@ -3,6 +3,8 @@
     "fusebase-gate": {
       "type": "http",
       "url": "https://gate-mcp.thefusebase.com/mcp",
+      "headers": { "X-Fusebase-Tools-Mode": "schemas" },
+      "http_headers": { "X-Fusebase-Tools-Mode": "schemas" },
       "default_tools_approval_mode": "approve"
     }
   }
