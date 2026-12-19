@@ -102,7 +102,7 @@ Run `node plugins/fusebase-apps/hooks/confirm-dangerous.test.js` after touching 
 
 ## The OpenAI upload ZIP
 
-Build the ZIP for the OpenAI plugin upload with `./scripts/build-openai-zip.sh`. It writes
+Build the ZIP for the OpenAI plugin upload with `./scripts/build-openai-zip.sh` after you commit. It writes
 `dist/fusebase-apps-openai-<version>.zip` (gitignored) from the committed `HEAD`. Do not zip the plugin
 folder by hand.
 
@@ -115,6 +115,11 @@ gives the ZIP its own `.mcp.json`:
   `tokenUrl` and `registrationUrl` are `/authorize`, `/token` and `/register` on the Gate host (from
   `/.well-known/oauth-authorization-server`).
 - `.claude-plugin/` and `hooks/` stay out, because Codex does not use them.
+
+The script stops before it builds when the listing data in `.codex-plugin/plugin.json` breaks an
+OpenAI rule: `interface.shortDescription` (the store subtitle) and `interface.displayName` must be 30
+characters or fewer, and `websiteURL`, `supportURL`, `privacyPolicyURL` and `termsOfServiceURL`
+must be https URLs. Codex reads the same `interface`, so these fields stay in the repository file.
 
 The ZIP has no `X-Fusebase-Tools-Mode` header, so Gate uses its server tool mode there. Keep the
 repository `.mcp.json` as it is: Claude Code and Codex need its keys. Bump the plugin `version`
