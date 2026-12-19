@@ -41,10 +41,9 @@ const file = process.argv[2];
 const mcp = JSON.parse(fs.readFileSync(file, "utf8"));
 for (const server of Object.values(mcp.mcpServers)) {
   const origin = new URL(server.url).origin;
-  // No headers here: Gate gives the full tool list on <MCP path>/schemas. The token
-  // resource stays the plain MCP URL, the only resource Gate accepts.
-  const resource = server.url;
-  server.url = `${server.url.replace(/\/+$/, "")}/schemas`;
+  // The URL is <MCP path>/schemas (full tool list). The token resource is the plain
+  // MCP URL, the only resource Gate accepts.
+  const resource = server.url.replace(/\/+$/, "").replace(/\/schemas$/, "");
   for (const key of Object.keys(server)) if (key !== "type" && key !== "url") delete server[key];
   server.extensions = {
     "com.openai": {

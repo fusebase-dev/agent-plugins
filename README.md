@@ -81,7 +81,7 @@ Three skills, one MCP server and one safety hook. No agents, and nothing written
 
 | MCP server | What it does |
 | --- | --- |
-| `fusebase-gate` | FuseBase Gate at `https://gate-mcp.thefusebase.com/mcp`. Gate lists every tool you may use, with its input schema, not only the tool search meta tools. Lets the agent read and change your FuseBase data (organisations, apps, data stores, files) as you, in the organisation you pick when you sign in. No token is stored in the plugin. |
+| `fusebase-gate` | FuseBase Gate at `https://gate-mcp.thefusebase.com/mcp/schemas`. Gate lists every tool you may use, with its input schema, not only the tool search meta tools. Lets the agent read and change your FuseBase data (organisations, apps, data stores, files) as you, in the organisation you pick when you sign in. No token is stored in the plugin. |
 
 | Hook | What it does |
 | --- | --- |

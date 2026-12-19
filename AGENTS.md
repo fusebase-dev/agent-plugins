@@ -88,15 +88,17 @@ Code reads the file at the plugin root; the Codex manifest points to it with `mc
 call under `approval_policy = "never"`. The CLI sets the same mode on its own servers. Claude Code
 ignores the field.
 
-The header `X-Fusebase-Tools-Mode: schemas` makes Gate list every allowed tool with its input
-schema, not only the tool search meta tools. Claude Code reads `headers`, Codex reads `http_headers`;
-each host ignores the other key (checked on Claude Code and Codex 0.162.1). Keep the mode in a
-header, not in `?tools=schemas`: Codex OAuth login compares the protected resource to the full URL,
-and the CLI compares the plugin URL with `GATE_MCP_URL`.
+The URL is `https://gate-mcp.thefusebase.com/mcp/schemas`: on that path Gate lists every allowed
+tool with its input schema, not only the tool search meta tools (Gate NIM-51080, v2.37.0). The OAuth
+resource stays `https://gate-mcp.thefusebase.com/mcp`: Claude Code and Codex take it from the
+protected resource metadata, so sign-in does not change (checked with Codex 0.162.1 on dev). Do not
+use a header for the mode (OpenAI rejects headers) or `?tools=schemas` (a query changes the URL that
+OAuth clients compare with the resource).
 
 `fusebase init` and `fusebase update` do not write their token Gate server for Claude Code and Codex
-when this plugin is enabled and its Gate URL equals the URL of the app. So keep the URL the prod
-Gate URL; a change of the URL brings the CLI server back in every app folder.
+when this plugin is enabled and its Gate URL, without a trailing `/schemas`, equals the URL of the
+app (apps-cli NIM-51080; older CLI versions compare the full URL and add the token server again).
+So keep the prod Gate URL; another URL brings the CLI server back in every app folder.
 
 Run `node plugins/fusebase-apps/hooks/confirm-dangerous.test.js` after touching either file.
 
@@ -129,11 +131,9 @@ negative cases (`description`, `prompt`), and the script checks this. Every fiel
 operation as a tool, so `tools_triggered` names the Gate operations (`listWorkspaces`). Never put `test_credentials` or `reviewer_instructions` in the
 package: the upload rejects them, enter them in the dashboard.
 
-The ZIP cannot send the `X-Fusebase-Tools-Mode` header, so its URL is the Gate URL plus `/schemas`
-(`https://gate-mcp.thefusebase.com/mcp/schemas`, NIM-51080): Gate gives the full tool list there.
-`auth.resource` stays the plain `/mcp` URL, the only resource Gate accepts. Do not use `?tools=schemas`:
-a query changes the URL that OAuth clients compare with the resource. Keep the
-repository `.mcp.json` as it is: Claude Code and Codex need its keys. Bump the plugin `version`
+The ZIP uses the same `/mcp/schemas` URL; its `auth.resource` is the plain `/mcp` URL, the only
+resource Gate accepts. Keep the repository `.mcp.json`: Codex needs `default_tools_approval_mode`.
+Bump the plugin `version`
 before you build a ZIP for a new upload.
 
 ## Naming
