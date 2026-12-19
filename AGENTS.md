@@ -125,12 +125,14 @@ The review test cases live in `.codex-plugin/plugin.json` under `extensions["com
 OpenAI reads them only from the ZIP; they are read-only in the dashboard. Initial MCP review needs
 exactly 5 positive cases (`description`, `prompt`, `tools_triggered`, `expected_behavior`) and 3
 negative cases (`description`, `prompt`), and the script checks this. Every field is a string;
-`tools_triggered` too (a list is rejected), so write several tools as `tools_search, tool_call`. In the OpenAI ZIP Gate runs in
-its discovery mode, so `tools_triggered` names the MCP tools (`whoami`, `tool_call`); name the Gate
-operation in `expected_behavior`. Never put `test_credentials` or `reviewer_instructions` in the
+`tools_triggered` too (a list is rejected), so write several tools as `tools_search, tool_call`. In the OpenAI ZIP Gate lists every
+operation as a tool, so `tools_triggered` names the Gate operations (`listWorkspaces`). Never put `test_credentials` or `reviewer_instructions` in the
 package: the upload rejects them, enter them in the dashboard.
 
-The ZIP has no `X-Fusebase-Tools-Mode` header, so Gate uses its server tool mode there. Keep the
+The ZIP cannot send the `X-Fusebase-Tools-Mode` header, so its URL is the Gate URL plus `/schemas`
+(`https://gate-mcp.thefusebase.com/mcp/schemas`, NIM-51080): Gate gives the full tool list there.
+`auth.resource` stays the plain `/mcp` URL, the only resource Gate accepts. Do not use `?tools=schemas`:
+a query changes the URL that OAuth clients compare with the resource. Keep the
 repository `.mcp.json` as it is: Claude Code and Codex need its keys. Bump the plugin `version`
 before you build a ZIP for a new upload.
 
