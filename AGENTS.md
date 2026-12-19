@@ -121,6 +121,14 @@ OpenAI rule: `interface.shortDescription` (the store subtitle) and `interface.di
 characters or fewer, and `websiteURL`, `supportURL`, `privacyPolicyURL` and `termsOfServiceURL`
 must be https URLs. Codex reads the same `interface`, so these fields stay in the repository file.
 
+The review test cases live in `.codex-plugin/plugin.json` under `extensions["com.openai"].review.test_cases`.
+OpenAI reads them only from the ZIP; they are read-only in the dashboard. Initial MCP review needs
+exactly 5 positive cases (`description`, `prompt`, `tools_triggered`, `expected_behavior`) and 3
+negative cases (`description`, `prompt`), and the script checks this. In the OpenAI ZIP Gate runs in
+its discovery mode, so `tools_triggered` names the MCP tools (`whoami`, `tool_call`); name the Gate
+operation in `expected_behavior`. Never put `test_credentials` or `reviewer_instructions` in the
+package: the upload rejects them, enter them in the dashboard.
+
 The ZIP has no `X-Fusebase-Tools-Mode` header, so Gate uses its server tool mode there. Keep the
 repository `.mcp.json` as it is: Claude Code and Codex need its keys. Bump the plugin `version`
 before you build a ZIP for a new upload.
