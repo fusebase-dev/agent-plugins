@@ -24,10 +24,10 @@ if (positive.length !== 5) errors.push(`review.test_cases.positive must have 5 c
 if (negative.length !== 3) errors.push(`review.test_cases.negative must have 3 cases, it has ${negative.length}`);
 for (const c of positive)
   for (const k of ["description", "prompt", "tools_triggered", "expected_behavior"])
-    if (!c[k] || c[k].length === 0) errors.push(`positive case "${c.prompt}" needs ${k}`);
+    if (typeof c[k] !== "string" || !c[k].trim()) errors.push(`positive case "${c.prompt}" needs ${k} as a string`);
 for (const c of negative)
   for (const k of ["description", "prompt"])
-    if (!c[k]) errors.push(`negative case "${c.prompt}" needs ${k}`);
+    if (typeof c[k] !== "string" || !c[k].trim()) errors.push(`negative case "${c.prompt}" needs ${k} as a string`);
 if (i.shortDescription.length > 30) errors.push("interface.shortDescription must be 30 characters or fewer");
 if (i.displayName.length > 30) errors.push("interface.displayName must be 30 characters or fewer");
 for (const k of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"])

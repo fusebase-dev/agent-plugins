@@ -124,7 +124,8 @@ must be https URLs. Codex reads the same `interface`, so these fields stay in th
 The review test cases live in `.codex-plugin/plugin.json` under `extensions["com.openai"].review.test_cases`.
 OpenAI reads them only from the ZIP; they are read-only in the dashboard. Initial MCP review needs
 exactly 5 positive cases (`description`, `prompt`, `tools_triggered`, `expected_behavior`) and 3
-negative cases (`description`, `prompt`), and the script checks this. In the OpenAI ZIP Gate runs in
+negative cases (`description`, `prompt`), and the script checks this. Every field is a string;
+`tools_triggered` too (a list is rejected), so write several tools as `tools_search, tool_call`. In the OpenAI ZIP Gate runs in
 its discovery mode, so `tools_triggered` names the MCP tools (`whoami`, `tool_call`); name the Gate
 operation in `expected_behavior`. Never put `test_credentials` or `reviewer_instructions` in the
 package: the upload rejects them, enter them in the dashboard.
