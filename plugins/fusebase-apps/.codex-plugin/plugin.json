@@ -1,6 +1,6 @@
 {
   "name": "fusebase-apps",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "description": "Read and manage FuseBase, build apps and sites",
   "author": {
     "name": "FuseBase",
@@ -14,7 +14,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "FuseBase",
-    "shortDescription": "Read and manage FuseBase, build apps and sites",
+    "shortDescription": "Build apps and manage FuseBase",
     "longDescription": "Ask your agent for an app and it creates one on FuseBase. The plugin carries the FuseBase Gate MCP server, which you sign in to once, and three skills: one that creates a product with the fusebase CLI and hands off to the generated project, one that updates the CLI and the project assets before work in an existing app, and one that installs, updates and authenticates the CLI the first time it is needed.",
     "developerName": "FuseBase",
     "category": "Developer Tools",
@@ -22,6 +22,9 @@
     "logo": "./assets/icon.png",
     "capabilities": ["Write"],
     "websiteURL": "https://thefusebase.com",
+    "supportURL": "https://thefusebase.com/support/",
+    "privacyPolicyURL": "https://thefusebase.com/privacy/",
+    "termsOfServiceURL": "https://thefusebase.com/terms-and-conditions/",
     "defaultPrompt": [
       "Build me an expense tracker on FuseBase",
       "Create a new FuseBase app for onboarding requests",
